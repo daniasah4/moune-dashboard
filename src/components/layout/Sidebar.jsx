@@ -2,8 +2,8 @@ import { NavLink } from 'react-router-dom';
 import { FaTimes } from 'react-icons/fa';
 import logo from '../../assets/logo.png';
 
-const Sidebar = ({ isOpen, onClose }) => {
-  const navLinks = [
+const Sidebar = ({ isOpen, onClose, role }) => {
+  const adminLinks = [
     { name: 'الرئيسية', path: '/admin/dashboard' },
     { name: 'إدارة الجدات', path: '/admin/grandmas' },
     { name: 'المنتجات والوجبات', path: '/admin/products' },
@@ -12,13 +12,21 @@ const Sidebar = ({ isOpen, onClose }) => {
     { name: 'الاشتراكات', path: '/admin/subscriptions' },
   ];
 
+  const grandmaLinks = [
+    // { name: 'الرئيسية', path: '/grandma/dashboard' },
+    { name: 'منتجاتي', path: '/grandma/products' },
+    { name: 'صناديقي', path: '/grandma/boxes' },
+    { name: 'طلباتي', path: '/grandma/orders' },
+    { name: 'محفظتي', path: '/grandma/wallet' },
+    { name: 'بياناتي', path: '/grandma/profile' },
+  ];
+
+  const navLinks = role === 'grandma' ? grandmaLinks : adminLinks;
+
   return (
     <>
       {isOpen && (
-        <div 
-          className="fixed inset-0 bg-black/50 z-40 lg:hidden" 
-          onClick={onClose}
-        ></div>
+        <div className="fixed inset-0 bg-black/50 z-40 lg:hidden" onClick={onClose}></div>
       )}
 
       <aside className={`
@@ -26,7 +34,7 @@ const Sidebar = ({ isOpen, onClose }) => {
         lg:static lg:translate-x-0
         ${isOpen ? 'translate-x-0' : 'translate-x-full'}
       `}>
-        <div className="h-28 flex items-center justify-between border-b border-moune-brown/20 p-4">
+        <div className="h-30 flex items-center justify-between border-b border-moune-brown/20 p-6">
           <div className="flex-1 flex justify-center">
             <img src={logo} alt="شعار مونة الجدات" className="h-full object-contain" />
           </div>
